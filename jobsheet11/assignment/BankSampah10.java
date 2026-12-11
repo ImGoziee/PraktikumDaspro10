@@ -18,6 +18,7 @@ public class BankSampah10 {
         for (int i = 0; i < setoran.length; i++) {
             System.out.println("Berat setoran nasabah ke-" + (i + 1) + ": " + setoran[i]);
         }
+        System.out.println();
     }
 
     static double totalSetoran(double[] setoran) {
@@ -28,16 +29,16 @@ public class BankSampah10 {
         return total;
     }
 
-    static double hitungSaldo(double beratSetoran, double harga) {
-        return beratSetoran * harga;
+    static double hitungSaldo(double berat, double harga) {
+        return berat * harga;
     }
 
     static int nasabahTerbanyak(double[] setoran) {
-        double nasabahTerbanyak = -1;
+        double beratMax = -1;
         int index = 0;
         for (int i = 0; i < setoran.length; i++) {
-            if (setoran[i] > nasabahTerbanyak) {
-                nasabahTerbanyak = setoran[i];
+            if (setoran[i] > beratMax) {
+                beratMax = setoran[i];
                 index = i;
             }
         }
@@ -54,11 +55,14 @@ public class BankSampah10 {
         tampilSetoran(setoran);
 
         double totalSetoran = totalSetoran(setoran);
-        double saldo = hitungSaldo(totalSetoran, 3000);
         int nasabahTerbanyak = nasabahTerbanyak(setoran);
 
+        for (int i = 0; i < setoran.length; i++) {
+            double saldo = hitungSaldo(setoran[i], 3000);
+            System.out.println("Saldo nasabah ke-" + (i + 1) + ": " + saldo);
+        }
+
         System.out.println("\nTotal berat seluruh nasabah: " + totalSetoran);
-        System.out.println("Totak saldo: Rp. " + saldo);
         System.out.println(
                 "Nasabah dengan setoran terbesar adalah nasabah ke-" + (nasabahTerbanyak + 1) + ", dengan jumlah: "
                         + setoran[nasabahTerbanyak]);
