@@ -1,0 +1,91 @@
+PROGRAM RekapNilaiMahasiswa
+
+FUNCTION double hitungNilaiAkhir(double kuis, double uts, double uas, double rataTugas)
+DEKLARASI
+    double nilaiAkademik
+ALGORITMA
+    nilaiAkademik <- (0.35 * kuis) + (0.15 * uts) + (0.30 * uas) + (0.20 * rataTugas)
+    RETURN nilaiAkademik
+END FUNCTION
+
+FUNCTION String tentukanStatus(double nilaiAkademik)
+DEKLARASI
+    String status
+ALGORITMA
+    IF nilaiAkademik > 50 THEN
+        status <- "LULUS"
+    ELSE
+        status <- "TIDAK LULUS"
+    END IF
+    RETURN status
+END FUNCTION
+
+MAIN
+DEKLARASI
+    String nama, status, lanjut
+    double kuis, uts, uas, nilaiTugas, totalTugas, rataTugas, nilaiAkademik
+    int jmlMahasiswa, jmlLulus, jmlTidakLulus, i
+
+ALGORITMA
+    jmlMahasiswa <- 0
+    jmlLulus <- 0
+    jmlTidakLulus <- 0
+
+    DO
+        INPUT nama
+
+        DO
+            INPUT kuis
+            IF kuis < 0 OR kuis > 100 THEN
+                OUTPUT "input tidak valid! ulangi (0-100)."
+            END IF
+        WHILE kuis < 0 OR kuis > 100
+
+        DO
+            INPUT uts
+            IF uts < 0 OR uts > 100 THEN
+                OUTPUT "input tidak valid! ulangi (0-100)."
+            END IF
+        WHILE uts < 0 OR uts > 100
+
+        DO
+            INPUT uas
+            IF uas < 0 OR uas > 100 THEN
+                OUTPUT "input tidak valid! ulangi (0-100)."
+            END IF
+        WHILE uas < 0 OR uas > 100
+
+        totalTugas <- 0
+        FOR i = 1, i <= 5 DO
+            DO
+                INPUT nilaiTugas
+                IF nilaiTugas < 0 OR nilaiTugas > 100 THEN
+                    OUTPUT "input tidak valid! ulangi (0-100)."
+                END IF
+            WHILE nilaiTugas < 0 OR nilaiTugas > 100
+
+            totalTugas += nilaiTugas
+        END FOR
+
+        rataTugas <- totalTugas / 5
+
+        nilaiAkademik <- hitungNilaiAkhir(kuis, uts, uas, rataTugas)
+        status <- tentukanStatus(nilaiAkademik)
+
+        OUTPUT nama, nilaiAkademik, status
+
+        jmlMahasiswa++
+
+        IF status = "LULUS" THEN
+            jmlLulus++
+        ELSE
+            jmlTidakLulus++
+        END IF
+
+        OUTPUT "Tambah mahasiswa? (y/t): "
+        INPUT lanjut
+
+    WHILE lanjut equalsIgnoreCase "y"
+
+    OUTPUT jmlMahasiswa, jmlLulus, jmlTidakLulus
+END MAIN
